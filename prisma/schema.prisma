@@ -1,0 +1,231 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Plan {
+  STARTER
+  PRO_STUDIO
+  AGENCY
+}
+
+enum SocialPlatform {
+  INSTAGRAM
+  LINKEDIN
+  X
+  FACEBOOK
+}
+
+enum AccountStatus {
+  CONNECTED
+  EXPIRED
+  DISCONNECTED
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+  NONE
+}
+
+enum PostStatus {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+  FAILED
+}
+
+enum ScheduledPostStatus {
+  SCHEDULED
+  PUBLISHED
+  FAILED
+}
+
+enum Tone {
+  PROFESSIONAL
+  CONVERSATIONAL
+  WITTY
+  MINIMALIST
+  STORYTELLER
+}
+
+enum ActivityType {
+  PUBLISHED
+  SCHEDULED
+  ACCOUNT_CONNECTED
+  AI_DRAFT_CREATED
+  FAILED
+}
+
+model User {
+  id                   String          @id @default(cuid())
+  clerkId              String?         @unique
+  name                 String?
+  email                String          @unique
+  passwordHash         String?
+  image                String?
+  plan                 Plan            @default(STARTER)
+  stripeCustomerId     String?         @unique
+  stripeSubscriptionId String?         @unique
+  aiCreditsUsed        Int             @default(0)
+  aiCreditsLimit       Int             @default(15)
+  publishingStreak     Int             @default(0)
+  lastPublishedAt      DateTime?
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+
+  socialAccounts       SocialAccount[]
+  posts                Post[]
+  aiDrafts             AiDraft[]
+  activityLogs         ActivityLog[]
+  zernioProfile        ZernioProfile?
+  generations          Generation[]
+  scheduledPosts       ScheduledPost[]
+}
+
+model ZernioProfile {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  zernioProfileId String   @unique
+  createdAt       DateTime @default(now())
+
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([createdAt])
+  @@map("zernio_profiles")
+}
+
+model SocialAccount {
+  id              String         @id @default(cuid())
+  userId          String
+  platform        SocialPlatform
+  zernioAccountId String?
+  handle          String
+  displayName     String
+  avatarUrl       String?
+  followersCount  Int            @default(0)
+  accessToken     String?
+  refreshToken    String?
+  tokenExpiresAt  DateTime?
+  status          AccountStatus  @default(CONNECTED)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  postTargets     PostTarget[]
+
+  @@unique([userId, platform])
+  @@unique([userId, zernioAccountId])
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model Post {
+  id              String           @id @default(cuid())
+  userId          String
+  caption         String
+  mediaUrl        String?
+  mediaType       MediaType        @default(NONE)
+  targetPlatforms SocialPlatform[]
+  status          PostStatus       @default(SCHEDULED)
+  scheduledFor    DateTime?
+  publishedAt     DateTime?
+  reachCount      Int              @default(0)
+  errorMessage    String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  targets         PostTarget[]
+
+  @@index([userId, status])
+  @@index([status, scheduledFor])
+}
+
+model PostTarget {
+  id              String        @id @default(cuid())
+  postId          String
+  socialAccountId String
+  externalPostId  String?
+  publishedAt     DateTime?
+  errorMessage    String?
+
+  post            Post          @relation(fields: [postId], references: [id], onDelete: Cascade)
+  socialAccount   SocialAccount @relation(fields: [socialAccountId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, socialAccountId])
+  @@index([socialAccountId])
+}
+
+model AiDraft {
+  id               String   @id @default(cuid())
+  userId           String
+  prompt           String
+  tone             Tone     @default(CONVERSATIONAL)
+  generatedCaption String
+  includeVisual    Boolean  @default(false)
+  visualUrl        String?
+  createdAt        DateTime @default(now())
+
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model ActivityLog {
+  id        String          @id @default(cuid())
+  userId    String
+  type      ActivityType
+  message   String
+  platform  SocialPlatform?
+  createdAt DateTime        @default(now())
+
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model Generation {
+  id             String          @id @default(cuid())
+  userId         String
+  prompt         String
+  content        String
+  tone           String
+  mediaUrl       String?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scheduledPosts ScheduledPost[]
+
+  @@index([userId])
+  @@index([createdAt])
+  @@index([userId, createdAt])
+  @@map("generations")
+}
+
+model ScheduledPost {
+  id           String              @id @default(cuid())
+  userId       String
+  generationId String
+  platforms    String[]
+  accountIds   String[]
+  scheduledAt  DateTime
+  status       ScheduledPostStatus @default(SCHEDULED)
+  zernioPostId String?
+  errorMessage String?
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+
+  user         User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  generation   Generation          @relation(fields: [generationId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([createdAt])
+  @@index([zernioPostId])
+  @@map("scheduled_posts")
+}

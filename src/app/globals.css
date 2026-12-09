@@ -1,26 +1,53 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: #FFF8F3;
+  --surface: #FFFFFF;
+  --border-warm: #F3EAE3;
+  --border-card: #EFE4DC;
+  --coral: #FF5A5F;
+  --coral-hover: #E0484D;
+  --amber: #FFB400;
+  --plum: #2D2A32;
+  --muted: #635E6B;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Brand Colors */
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-border-warm: var(--border-warm);
+  --color-border-card: var(--border-card);
+  --color-coral: var(--coral);
+  --color-coral-hover: var(--coral-hover);
+  --color-amber: var(--amber);
+  --color-plum: var(--plum);
+  --color-muted: var(--muted);
+
+  /* Typography */
+  --font-heading: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+
+  /* Warm Tactile Shadows */
+  --shadow-card: 0 8px 30px rgba(45, 42, 50, 0.04);
+  --shadow-card-hover: 0 14px 36px rgba(45, 42, 50, 0.08);
+  --shadow-coral: 0 10px 26px rgba(255, 90, 95, 0.28);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html,
+  body {
+    background-color: var(--canvas);
+    color: var(--plum);
+    font-family: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.025em;
+    color: var(--plum);
+  }
 }
