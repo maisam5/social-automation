@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -86,6 +86,23 @@ export default function Pricing() {
   const [annual, setAnnual] = useState(false);
   const [loadingPlan, setLoadingPlan] = useState<PaidPlanKey | null>(null);
 
+  // When the user comes back with the browser Back button (from /login or
+  // from Stripe), the page can be restored with its old state, which leaves
+  // the "Redirecting to Stripe..." spinner running forever. Reset it here.
+  useEffect(() => {
+    const resetLoading = () => setLoadingPlan(null);
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) resetLoading();
+    };
+
+    window.addEventListener("pageshow", handlePageShow);
+    window.addEventListener("popstate", resetLoading);
+    return () => {
+      window.removeEventListener("pageshow", handlePageShow);
+      window.removeEventListener("popstate", resetLoading);
+    };
+  }, []);
+
   const handleCheckout = async (planKey: PaidPlanKey) => {
     setLoadingPlan(planKey);
     try {
@@ -99,6 +116,7 @@ export default function Pricing() {
       });
 
       if (res.status === 401) {
+        setLoadingPlan(null);
         router.push("/login");
         return;
       }

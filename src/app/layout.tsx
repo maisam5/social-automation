@@ -19,7 +19,7 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: "Scheduler — Warm AI Social Media Automation",
+  title: "Scheduler Ai",
   description:
     "Create, schedule, and automate high-performing content across X, LinkedIn, Instagram, and Facebook from one sunlit workspace.",
 };
