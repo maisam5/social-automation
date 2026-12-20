@@ -5,7 +5,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { useClerk, useUser } from "@clerk/nextjs";
 import {
   CalendarDaysIcon,
-  FlameIcon,
   LayoutDashboardIcon,
   LogOutIcon,
   UsersIcon,
@@ -113,7 +112,6 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
         <div className="mt-auto p-4 rounded-2xl bg-[#FFF8F3] border border-[#EFE4DC] space-y-2.5">
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2D2A32]">
-              <FlameIcon className="size-4 text-[#FFB400]" />
               Publishing Streak
             </span>
             <span className="text-xs font-extrabold px-2 py-0.5 rounded-full bg-[#FFB400]/20 text-[#8A5F00]">

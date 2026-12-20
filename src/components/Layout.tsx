@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MenuIcon, PlusIcon, SparklesIcon } from "lucide-react";
+import { MenuIcon, PlusIcon } from "lucide-react";
 import Sidebar from "@/components/Sidebar";
 
 const pageMeta: Record<string, { title: string; subtitle: string }> = {
@@ -74,7 +74,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               href="/ai-composer"
               className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-[#FFF8F3] hover:bg-[#F3EAE3]/70 text-[#2D2A32] border border-[#EFE4DC] transition-colors"
             >
-              <SparklesIcon className="size-3.5 text-[#FFB400]" />
               AI Draft
             </Link>
             <Link

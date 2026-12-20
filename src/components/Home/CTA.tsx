@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRightIcon, SparklesIcon } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 
 export default function CTA() {
   return (
@@ -18,10 +18,6 @@ export default function CTA() {
 
           <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFF8F3] border border-[#EFE4DC] text-xs font-bold uppercase tracking-wider text-[#FF5A5F]">
-                <SparklesIcon className="size-3.5 text-[#FFB400]" />
-                Ready when you are
-              </span>
               <h2 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight text-[#2D2A32]">
                 Put your social calendar on{" "}
                 <span className="text-[#FF5A5F]">calm autopilot.</span>

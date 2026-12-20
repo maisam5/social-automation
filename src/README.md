@@ -2,7 +2,7 @@ AI Social Media Scheduler
 
 An all-in-one, AI-powered social media management and scheduling platform. Connect your LinkedIn, X (Twitter), Instagram, and Facebook accounts, generate engaging content with Google Gemini AI, and publish or schedule posts across all platforms in a single click.
 
-✨ Key Features
+ Key Features
 
 Multi-Platform Integration: Seamlessly connect and manage LinkedIn, X (Twitter), Instagram, and Facebook accounts from a single dashboard.
 
@@ -16,7 +16,7 @@ Tiered Subscription Billing: Full Stripe integration with automated plan limits 
 
 Modern & Responsive UI: Smooth animations with Framer Motion, clean iconography, and instant toast notifications via Sonner.
 
-💳 Stripe subscription
+ Stripe subscription
 
 Connected Social Accounts
 
@@ -25,7 +25,7 @@ AI Content Generation
 1-Click Multi-Platform Posting
 
 
-🛠️ Tech Stack
+Tech Stack
 
 Framework: Next.js 16 & React 19
 
@@ -45,7 +45,7 @@ Forms & Validation: React Hook Form, Hookform Resolvers & Zod
 
 UI & Animations: Framer Motion, Lucide React, React Simple Icons, Sonner
 
-🚀 Getting Started
+Getting Started
 
 1. Clone the repository
 

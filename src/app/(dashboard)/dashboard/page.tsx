@@ -12,7 +12,6 @@ import {
   FlameIcon,
   SendIcon,
   Share2Icon,
-  SparklesIcon,
   TrendingUpIcon,
 } from "lucide-react";
 import { PLATFORMS } from "@/assets/assets";
@@ -166,10 +165,6 @@ export default function DashboardPage() {
       {/* Welcome Banner */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FF5A5F] mb-1">
-            <SparklesIcon className="size-3.5 text-[#FFB400]" />
-            Studio Pulse
-          </span>
           <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#2D2A32]">
             Welcome back, {firstName}
           </h2>
@@ -225,7 +220,6 @@ export default function DashboardPage() {
         <div className="lg:col-span-7 bg-[#FFFFFF] rounded-2xl border border-[#EFE4DC] shadow-[0_8px_30px_rgb(45,42,50,0.04)] overflow-hidden">
           <div className="flex items-center justify-between px-6 py-4 border-b border-[#F3EAE3] bg-[#FFF8F3]/40">
             <div className="flex items-center gap-2">
-              <ActivityIcon className="size-4 text-[#FF5A5F]" />
               <h3 className="font-heading font-bold text-base text-[#2D2A32]">
                 Recent Activity
               </h3>

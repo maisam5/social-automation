@@ -10,7 +10,6 @@ import {
   Link2Icon,
   Loader2Icon,
   SendIcon,
-  SparklesIcon,
   TimerIcon,
   Wand2Icon,
   XIcon,
@@ -186,6 +185,7 @@ export default function AIComposerPage() {
       const data = (await res.json().catch(() => ({}))) as {
         generation?: AIGeneration;
         error?: string;
+        imageError?: string | null;
       };
 
       if (!res.ok) {
@@ -193,7 +193,17 @@ export default function AIComposerPage() {
       }
 
       setPrompt("");
-      toast.success("AI draft crafted and saved.");
+      if (generateImage && !data.generation?.mediaUrl) {
+        toast.warning(
+          `Text draft saved, but the image failed. ${data.imageError ?? ""}`.trim()
+        );
+      } else {
+        toast.success(
+          generateImage
+            ? "AI draft with image crafted and saved."
+            : "AI draft crafted and saved."
+        );
+      }
       await fetchGenerations();
     } catch (err) {
       toast.error(
@@ -307,7 +317,6 @@ export default function AIComposerPage() {
       <div className="bg-[#FFFFFF] rounded-3xl border border-[#EFE4DC] shadow-[0_12px_36px_rgb(45,42,50,0.05)] p-7 sm:p-10 space-y-6">
         <div className="space-y-2 text-center max-w-2xl mx-auto">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF8F3] border border-[#EFE4DC] text-[11px] font-bold uppercase tracking-wider text-[#FF5A5F]">
-            <SparklesIcon className="size-3 text-[#FFB400]" />
             AI Content Studio
           </span>
           <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#2D2A32]">
@@ -322,7 +331,6 @@ export default function AIComposerPage() {
         <div className="relative">
           <textarea
             className="w-full px-5 py-5 pb-16 bg-[#FFF8F3]/60 border border-[#EFE4DC] rounded-2xl text-[#2D2A32] text-sm sm:text-base placeholder-[#635E6B]/60 focus:outline-none focus:border-[#FF5A5F] focus:ring-2 focus:ring-[#FF5A5F]/15 transition-all resize-none h-40"
-            placeholder="e.g. Share 3 lessons from launching our warm editorial design refresh to 14,000 creators..."
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
           />

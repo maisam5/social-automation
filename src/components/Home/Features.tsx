@@ -3,7 +3,6 @@ import {
   CalendarDaysIcon,
   HashIcon,
   Share2Icon,
-  Wand2Icon,
   ZapIcon,
 } from "lucide-react";
 
@@ -38,9 +37,6 @@ export default function Features() {
           {/* Featured Large Card 1 (7 cols) */}
           <div className="md:col-span-7 bg-[#FFFFFF] rounded-2xl border border-[#EFE4DC] shadow-[0_8px_30px_rgb(45,42,50,0.04)] hover:shadow-[0_14px_36px_rgb(45,42,50,0.08)] hover:-translate-y-0.5 transition-all p-7 sm:p-8 flex flex-col justify-between gap-6">
             <div>
-              <div className="inline-flex items-center justify-center size-11 rounded-xl bg-[#FF5A5F]/10 text-[#FF5A5F] mb-5">
-                <Wand2Icon className="size-5" />
-              </div>
               <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#2D2A32] mb-2.5">
                 AI Content Studio that sounds like you
               </h3>

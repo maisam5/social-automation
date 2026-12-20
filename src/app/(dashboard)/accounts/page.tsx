@@ -268,15 +268,11 @@ export default function AccountsPage() {
             <CreditCardIcon className="size-5" />
           </div>
           <div>
-            <div className="text-sm font-bold text-[#2D2A32]">
+            <div className="flex items-center gap-2 text-sm font-bold text-[#2D2A32]">
               {billing?.planLabel ?? "Starter"} Plan
-              <span className="ml-2 text-xs font-semibold text-[#635E6B]">
-                ({maxAccounts} accounts max)
+              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                Active
               </span>
-            </div>
-            <div className="text-xs text-[#635E6B]">
-              Starter: Free (2 accounts) · Plus: $15/mo (4 accounts) · Pro Plus:
-              $30/mo (10 accounts)
             </div>
           </div>
         </div>

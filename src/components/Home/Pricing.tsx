@@ -5,9 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   CheckIcon,
-  CircleCheckBigIcon,
   Loader2Icon,
-  SparklesIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -147,10 +145,6 @@ export default function Pricing() {
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
           <div className="space-y-4 max-w-xl">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFF8F3] border border-[#EFE4DC] text-xs font-bold uppercase tracking-wider text-[#FF5A5F]">
-              <CircleCheckBigIcon className="size-3.5 text-[#FFB400]" />
-              Transparent Pricing
-            </span>
             <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-[42px] leading-tight tracking-tight text-[#2D2A32]">
               Simple plans for every{" "}
               <span className="text-[#FF5A5F]">stage of growth.</span>
@@ -206,7 +200,6 @@ export default function Pricing() {
               >
                 {plan.highlight && (
                   <div className="absolute -top-3.5 left-8 inline-flex items-center gap-1.5 bg-[#FFB400] text-[#2D2A32] text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm">
-                    <SparklesIcon className="size-3" />
                     Most Popular
                   </div>
                 )}

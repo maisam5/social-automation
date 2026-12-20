@@ -37,10 +37,6 @@ export default function Testimonials() {
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div className="space-y-4">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[#EFE4DC] text-xs font-bold uppercase tracking-wider text-[#FF5A5F]">
-              <StarIcon className="size-3.5 fill-[#FFB400] text-[#FFB400]" />
-              Creator Stories
-            </span>
             <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-[42px] leading-tight tracking-tight text-[#2D2A32]">
               Trusted by calm, consistent{" "}
               <span className="text-[#FF5A5F]">creators &amp; teams.</span>

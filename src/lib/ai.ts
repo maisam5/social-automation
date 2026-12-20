@@ -1,4 +1,4 @@
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, Modality } from "@google/genai";
 import { v2 as cloudinary } from "cloudinary";
 
 export class AiServiceError extends Error {
@@ -10,6 +10,13 @@ export class AiServiceError extends Error {
     this.status = status;
   }
 }
+
+// Override with GEMINI_IMAGE_MODEL in .env if needed.
+const IMAGE_MODELS = [
+  process.env.GEMINI_IMAGE_MODEL,
+  "gemini-3.1-flash-lite-image",
+  "gemini-3.1-flash-image",
+].filter((m, i, arr): m is string => Boolean(m) && arr.indexOf(m) === i);
 
 const TONE_GUIDANCE: Record<string, string> = {
   Professional:
@@ -164,7 +171,11 @@ export async function generateSocialDraft(params: {
   tone: string;
   generateImage: boolean;
   userId: string;
-}): Promise<{ content: string; mediaUrl: string | null }> {
+}): Promise<{
+  content: string;
+  mediaUrl: string | null;
+  imageError: string | null;
+}> {
   const ai = getGeminiClient();
   const toneGuide =
     TONE_GUIDANCE[params.tone] ?? TONE_GUIDANCE.Conversational;
@@ -204,40 +215,57 @@ export async function generateSocialDraft(params: {
   }
 
   let mediaUrl: string | null = null;
+  let imageError: string | null = null;
   if (params.generateImage) {
-    try {
-      const imageResponse = await withTimeout(
-        ai.models.generateImages({
-          model: "imagen-3.0-generate-002",
-          prompt: `Clean, editorial, high-craft visual accompanying a social media post about: ${params.prompt}. Aesthetic: warm modern photography or minimal graphic illustration, no text overlay, 16:9 aspect ratio.`,
-          config: {
-            numberOfImages: 1,
-            aspectRatio: "16:9",
-            outputMimeType: "image/jpeg",
-          },
-        }),
-        30_000,
-        "AI image generation timed out."
-      );
+    // Imagen 3 (imagen-3.0-generate-002) is retired, so images were silently
+    // skipped. Use Gemini's native image models instead, trying a fallback.
+    const imagePrompt = [
+      "Create one clean, editorial, high-craft image to accompany this social media post.",
+      `Topic: ${params.prompt}`,
+      `Post copy: ${content.slice(0, 600)}`,
+      "Style: warm modern photography or minimal graphic illustration.",
+      "Do not put any text, letters, logos or watermarks in the image. Landscape 16:9.",
+    ].join("\n");
 
-      const imageBytes =
-        imageResponse.generatedImages?.[0]?.image?.imageBytes;
-      if (imageBytes) {
-        const buffer = Buffer.from(imageBytes, "base64");
-        mediaUrl = await uploadImageToStorage(
-          buffer,
-          "image/jpeg",
-          params.userId
+    for (const model of IMAGE_MODELS) {
+      try {
+        const imageResponse = await withTimeout(
+          ai.models.generateContent({
+            model,
+            contents: imagePrompt,
+            config: {
+              responseModalities: [Modality.IMAGE],
+              imageConfig: { aspectRatio: "16:9" },
+            },
+          }),
+          60_000,
+          "AI image generation timed out."
         );
+
+        const parts = imageResponse.candidates?.[0]?.content?.parts ?? [];
+        const imagePart = parts.find((p) => p.inlineData?.data);
+        if (!imagePart?.inlineData?.data) {
+          throw new Error(`Model ${model} returned no image data.`);
+        }
+
+        const mimeType = imagePart.inlineData.mimeType || "image/png";
+        const buffer = Buffer.from(imagePart.inlineData.data, "base64");
+        mediaUrl = await uploadImageToStorage(buffer, mimeType, params.userId);
+        imageError = null;
+        break;
+      } catch (imgError) {
+        const msg = imgError instanceof Error ? imgError.message : String(imgError);
+        console.warn(`[generateSocialDraft] Image model ${model} failed:`, msg);
+        if (/quota|429|resource_exhausted/i.test(msg)) {
+          imageError =
+            "Gemini image quota reached. Enable billing on your Gemini API key.";
+          break;
+        }
+        imageError = "Image could not be generated this time.";
       }
-    } catch (imgError) {
-      // Do not fail the entire text draft if image generation or upload fails; log and return text draft
-      console.warn(
-        "[generateSocialDraft] Optional image generation skipped due to error:",
-        imgError instanceof Error ? imgError.message : imgError
-      );
     }
+
   }
 
-  return { content, mediaUrl };
+  return { content, mediaUrl, imageError };
 }

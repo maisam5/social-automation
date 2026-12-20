@@ -68,7 +68,7 @@ export async function POST(req: Request) {
 
     const { prompt, tone, generateImage } = parsed.data;
 
-    const { content, mediaUrl } = await generateSocialDraft({
+    const { content, mediaUrl, imageError } = await generateSocialDraft({
       prompt,
       tone,
       generateImage,
@@ -111,6 +111,7 @@ export async function POST(req: Request) {
           createdAt: generation.createdAt.toISOString(),
           updatedAt: generation.updatedAt.toISOString(),
         },
+        imageError: generateImage && !mediaUrl ? imageError : null,
       },
       { status: 201 }
     );
