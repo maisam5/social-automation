@@ -3,7 +3,7 @@ import { PostStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireDbUser } from "@/lib/auth";
 
-// Peak engagement windows (hour, minute)
+
 const PEAK_WINDOWS = [
   { hour: 9, minute: 15, label: "Morning B2B peak" },
   { hour: 13, minute: 0, label: "Midday feed surge" },
@@ -34,7 +34,7 @@ export async function GET() {
       .map((p) => p.scheduledFor?.getTime())
       .filter((t): t is number => typeof t === "number");
 
-    // Search the next 14 days for the earliest non-overlapping peak window
+  
     for (let dayOffset = 0; dayOffset < 14; dayOffset++) {
       for (const win of PEAK_WINDOWS) {
         const candidate = new Date(now);

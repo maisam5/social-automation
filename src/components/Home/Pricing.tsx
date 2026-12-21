@@ -84,9 +84,7 @@ export default function Pricing() {
   const [annual, setAnnual] = useState(false);
   const [loadingPlan, setLoadingPlan] = useState<PaidPlanKey | null>(null);
 
-  // When the user comes back with the browser Back button (from /login or
-  // from Stripe), the page can be restored with its old state, which leaves
-  // the "Redirecting to Stripe..." spinner running forever. Reset it here.
+
   useEffect(() => {
     const resetLoading = () => setLoadingPlan(null);
     const handlePageShow = (event: PageTransitionEvent) => {
@@ -155,7 +153,7 @@ export default function Pricing() {
             </p>
           </div>
 
-          {/* Warm Billing Switch */}
+          {/* Billing  */}
           <div className="inline-flex items-center gap-2 p-1.5 rounded-full bg-[#FFF8F3] border border-[#EFE4DC] self-start md:self-auto">
             <button
               type="button"

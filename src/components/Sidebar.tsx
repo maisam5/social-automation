@@ -108,7 +108,7 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
           </nav>
         </div>
 
-        {/* Warm Streak Callout Card */}
+       
         <div className="mt-auto p-4 rounded-2xl bg-[#FFF8F3] border border-[#EFE4DC] space-y-2.5">
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2D2A32]">
@@ -127,7 +127,7 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
         </div>
       </div>
 
-      {/* User Profile Footer */}
+      {/* Profile Footer */}
       <div className="p-4 border-t border-[#F3EAE3] bg-[#FFF8F3]/40">
         <div className="flex items-center gap-3 p-2 rounded-xl">
           <div className="size-9 rounded-full bg-[#FF5A5F] text-white flex items-center justify-center font-heading font-bold text-xs shrink-0">

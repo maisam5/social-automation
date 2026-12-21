@@ -30,7 +30,7 @@ export async function GET(req: Request) {
 
     const { limit, cursor } = parsed.data;
 
-    // If a cursor is provided, verify it belongs to this user
+    
     if (cursor) {
       const cursorRecord = await prisma.generation.findFirst({
         where: { id: cursor, userId: user.id },

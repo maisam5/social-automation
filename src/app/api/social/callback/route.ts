@@ -52,7 +52,7 @@ export async function GET(req: Request) {
       });
     }
 
-    // Verify the profileId (if present) belongs to the logged-in user
+
     if (profileIdParam) {
       const ownedProfile = await prisma.zernioProfile.findFirst({
         where: { userId: user.id, zernioProfileId: profileIdParam },
@@ -76,7 +76,7 @@ export async function GET(req: Request) {
     let avatarUrl: string | null = null;
     let followersCount = 0;
 
-    // Fetch richer metadata (displayName, avatarUrl) from Zernio if available
+
     if (process.env.ZERNIO_API_KEY && profileIdParam) {
       try {
         const zernio = getZernioClient();

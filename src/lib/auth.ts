@@ -5,12 +5,7 @@ import { getAiCreditsLimitForPlan } from "@/lib/limits";
 
 const DEMO_USER_EMAIL = "william@studiosolaris.co";
 
-/**
- * Resolves the authenticated Clerk user and syncs/creates their Prisma User record.
- * Falls back to the seeded demo studio user only when ALLOW_DEMO_FALLBACK !== "false"
- * and no Clerk session is present, so the preview workspace works seamlessly out-of-the-box
- * while real Clerk sessions always get their own isolated DB account.
- */
+
 export async function getCurrentDbUser(): Promise<User | null> {
   const { userId } = await auth();
 
@@ -36,7 +31,7 @@ export async function getCurrentDbUser(): Promise<User | null> {
       clerkUser?.username ||
       "Studio Creator";
 
-    // Link by email if a user record already exists (e.g. seeded account)
+ 
     const existingByEmail = await prisma.user.findUnique({
       where: { email: primaryEmail },
     });
@@ -64,7 +59,7 @@ export async function getCurrentDbUser(): Promise<User | null> {
     });
   }
 
-  // Optional demo fallback only when explicitly enabled via ALLOW_DEMO_FALLBACK="true"
+
   if (process.env.ALLOW_DEMO_FALLBACK === "true") {
     const demoUser = await prisma.user.findUnique({
       where: { email: DEMO_USER_EMAIL },
@@ -75,9 +70,7 @@ export async function getCurrentDbUser(): Promise<User | null> {
   return null;
 }
 
-/**
- * Strict helper for API Route Handlers: returns the DB user or null (caller returns 401).
- */
+
 export async function requireDbUser(): Promise<User | null> {
   return getCurrentDbUser();
 }

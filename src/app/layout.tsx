@@ -21,7 +21,7 @@ const nunito = Nunito({
 export const metadata: Metadata = {
   title: "Scheduler Ai",
   description:
-    "Create, schedule, and automate high-performing content across X, LinkedIn, Instagram, and Facebook from one sunlit workspace.",
+    "Create, schedule, and automate high-performing content across X, LinkedIn, Instagram, and Facebook from one  workspace.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -96,7 +96,7 @@ export async function POST(req: Request) {
       });
     }
 
-    // Local/dev fallback when CLOUDINARY_CLOUD_NAME / CLOUDINARY_API_KEY are not yet configured
+   
     if (isImage && file.size <= 2 * 1024 * 1024) {
       const base64 = buffer.toString("base64");
       return NextResponse.json({

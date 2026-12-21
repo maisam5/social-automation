@@ -186,7 +186,7 @@ export default function DashboardPage() {
         </Link>
       </div>
 
-      {/* KPI Strip */}
+      
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {statCards.map((card) => (
           <div
@@ -214,7 +214,7 @@ export default function DashboardPage() {
         ))}
       </div>
 
-      {/* Asymmetric Main Grid: Activity Ledger (7 cols) + Upcoming Queue (5 cols) */}
+      
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Recent Activity Card */}
         <div className="lg:col-span-7 bg-[#FFFFFF] rounded-2xl border border-[#EFE4DC] shadow-[0_8px_30px_rgb(45,42,50,0.04)] overflow-hidden">

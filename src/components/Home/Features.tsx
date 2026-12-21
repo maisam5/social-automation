@@ -3,7 +3,6 @@ import {
   CalendarDaysIcon,
   HashIcon,
   Share2Icon,
-  ZapIcon,
 } from "lucide-react";
 
 export default function Features() {
@@ -13,13 +12,9 @@ export default function Features() {
       className="py-20 lg:py-28 border-t border-[#F3EAE3] bg-[#FFF8F3]"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        {/* Asymmetric editorial section header */}
+       
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-14">
-          <div className="lg:col-span-7 space-y-4">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[#EFE4DC] text-xs font-bold uppercase tracking-wider text-[#FF5A5F]">
-              <ZapIcon className="size-3.5 text-[#FFB400]" />
-              Built for Momentum
-            </span>
+          <div className="lg:col-span-7">
             <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-[42px] leading-tight tracking-tight text-[#2D2A32]">
               Everything you need to publish{" "}
               <span className="text-[#FF5A5F]">without the chaos.</span>
@@ -32,10 +27,10 @@ export default function Features() {
           </p>
         </div>
 
-        {/* Asymmetric Editorial Bento Grid (no generic flat 3-column boilerplate) */}
+        
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-          {/* Featured Large Card 1 (7 cols) */}
-          <div className="md:col-span-7 bg-[#FFFFFF] rounded-2xl border border-[#EFE4DC] shadow-[0_8px_30px_rgb(45,42,50,0.04)] hover:shadow-[0_14px_36px_rgb(45,42,50,0.08)] hover:-translate-y-0.5 transition-all p-7 sm:p-8 flex flex-col justify-between gap-6">
+          
+          <div className="md:col-span-7 bg-[#FFFFFF] border border-[#EFE4DC] shadow-[0_8px_30px_rgb(45,42,50,0.04)] hover:shadow-[0_14px_36px_rgb(45,42,50,0.08)] hover:-translate-y-0.5 transition-all p-7 sm:p-8 flex flex-col justify-between gap-6">
             <div>
               <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#2D2A32] mb-2.5">
                 AI Content Studio that sounds like you
@@ -61,8 +56,8 @@ export default function Features() {
             </div>
           </div>
 
-          {/* Featured Card 2 (5 cols) */}
-          <div className="md:col-span-5 bg-[#FFFFFF] rounded-2xl border border-[#EFE4DC] shadow-[0_8px_30px_rgb(45,42,50,0.04)] hover:shadow-[0_14px_36px_rgb(45,42,50,0.08)] hover:-translate-y-0.5 transition-all p-7 sm:p-8 flex flex-col justify-between gap-6">
+          
+          <div className="md:col-span-5 bg-[#FFFFFF] border border-[#EFE4DC] shadow-[0_8px_30px_rgb(45,42,50,0.04)] hover:shadow-[0_14px_36px_rgb(45,42,50,0.08)] hover:-translate-y-0.5 transition-all p-7 sm:p-8 flex flex-col justify-between gap-6">
             <div>
               <div className="inline-flex items-center justify-center size-11 rounded-xl bg-[#FFB400]/15 text-[#8A5F00] mb-5">
                 <CalendarDaysIcon className="size-5" />
@@ -91,8 +86,8 @@ export default function Features() {
             </div>
           </div>
 
-          {/* Second Row: 3 varied tactile cards (4 + 4 + 4 with distinct content hierarchy) */}
-          <div className="md:col-span-4 bg-[#FFFFFF] rounded-2xl border border-[#EFE4DC] shadow-[0_8px_30px_rgb(45,42,50,0.04)] hover:shadow-[0_14px_36px_rgb(45,42,50,0.08)] hover:-translate-y-0.5 transition-all p-7">
+    
+          <div className="md:col-span-4 bg-[#FFFFFF] border border-[#EFE4DC] shadow-[0_8px_30px_rgb(45,42,50,0.04)] hover:shadow-[0_14px_36px_rgb(45,42,50,0.08)] hover:-translate-y-0.5 transition-all p-7">
             <div className="inline-flex items-center justify-center size-10 rounded-xl bg-[#FF5A5F]/10 text-[#FF5A5F] mb-4">
               <Share2Icon className="size-5" />
             </div>
@@ -105,7 +100,7 @@ export default function Features() {
             </p>
           </div>
 
-          <div className="md:col-span-4 bg-[#FFFFFF] rounded-2xl border border-[#EFE4DC] shadow-[0_8px_30px_rgb(45,42,50,0.04)] hover:shadow-[0_14px_36px_rgb(45,42,50,0.08)] hover:-translate-y-0.5 transition-all p-7">
+          <div className="md:col-span-4 bg-[#FFFFFF] border border-[#EFE4DC] shadow-[0_8px_30px_rgb(45,42,50,0.04)] hover:shadow-[0_14px_36px_rgb(45,42,50,0.08)] hover:-translate-y-0.5 transition-all p-7">
             <div className="inline-flex items-center justify-center size-10 rounded-xl bg-[#FFB400]/15 text-[#8A5F00] mb-4">
               <BarChart3Icon className="size-5" />
             </div>
@@ -118,7 +113,7 @@ export default function Features() {
             </p>
           </div>
 
-          <div className="md:col-span-4 bg-[#FFFFFF] rounded-2xl border border-[#EFE4DC] shadow-[0_8px_30px_rgb(45,42,50,0.04)] hover:shadow-[0_14px_36px_rgb(45,42,50,0.08)] hover:-translate-y-0.5 transition-all p-7">
+          <div className="md:col-span-4 bg-[#FFFFFF] border border-[#EFE4DC] shadow-[0_8px_30px_rgb(45,42,50,0.04)] hover:shadow-[0_14px_36px_rgb(45,42,50,0.08)] hover:-translate-y-0.5 transition-all p-7">
             <div className="inline-flex items-center justify-center size-10 rounded-xl bg-[#F3EAE3] text-[#2D2A32] mb-4">
               <HashIcon className="size-5" />
             </div>

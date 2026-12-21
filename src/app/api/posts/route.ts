@@ -114,7 +114,7 @@ export async function POST(req: Request) {
       );
     }
 
-    // Enforce X 280-char limit when X is selected
+    
     if (prismaPlatforms.includes(SocialPlatform.X) && caption.length > 280) {
       return NextResponse.json(
         { error: "X / Twitter posts must be 280 characters or fewer." },
@@ -122,7 +122,7 @@ export async function POST(req: Request) {
       );
     }
 
-    // Enforce STARTER monthly schedule limit (15 posts/month)
+    
     const startOfMonth = new Date();
     startOfMonth.setDate(1);
     startOfMonth.setHours(0, 0, 0, 0);

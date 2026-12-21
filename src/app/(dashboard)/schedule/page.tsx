@@ -450,7 +450,7 @@ export default function SchedulerPage() {
             </div>
           </div>
 
-          {/* Submit */}
+          
           <button
             type="submit"
             disabled={loading || selectedPlatforms.length === 0}
@@ -471,9 +471,9 @@ export default function SchedulerPage() {
         </form>
       </div>
 
-      {/* Right Queue Panels (7 cols) */}
+    
       <div className="lg:col-span-7 flex flex-col gap-6 min-w-0">
-        {/* Upcoming */}
+      
         <div className="bg-[#FFFFFF] rounded-2xl border border-[#EFE4DC] shadow-[0_8px_30px_rgb(45,42,50,0.04)] overflow-hidden">
           <div className="flex items-center gap-2.5 px-6 py-4 border-b border-[#F3EAE3] bg-[#FFF8F3]/40">
             <CalendarDaysIcon className="size-4 text-[#FFB400]" />

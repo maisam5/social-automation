@@ -28,7 +28,7 @@ export async function DELETE(
       );
     }
 
-    // Allow lookup by either our DB id or zernioAccountId, always scoped to userId
+
     const account = await prisma.socialAccount.findFirst({
       where: {
         userId: user.id,

@@ -44,8 +44,8 @@ export const PAID_PLANS: Record<PaidPlanKey, PaidPlanConfig> = {
     prismaPlan: Plan.PRO_STUDIO,
     name: "Scheduler Plus",
     description: "Up to 4 connected social accounts, unlimited scheduled posts, and 250 AI credits/mo.",
-    monthlyAmountCents: 1500, // $15/mo
-    annualAmountCents: 14400, // $12/mo billed annually ($144/yr)
+    monthlyAmountCents: 1500,
+    annualAmountCents: 14400, 
     monthlyPriceIdEnv: "STRIPE_PLUS_MONTHLY_PRICE_ID",
     annualPriceIdEnv: "STRIPE_PLUS_ANNUAL_PRICE_ID",
   },
@@ -54,8 +54,8 @@ export const PAID_PLANS: Record<PaidPlanKey, PaidPlanConfig> = {
     prismaPlan: Plan.AGENCY,
     name: "Scheduler Pro Plus",
     description: "Up to 10 connected social accounts, unlimited AI credits, and 5 team seats.",
-    monthlyAmountCents: 3000, // $30/mo
-    annualAmountCents: 28800, // $24/mo billed annually ($288/yr)
+    monthlyAmountCents: 3000, 
+    annualAmountCents: 28800, 
     monthlyPriceIdEnv: "STRIPE_PRO_PLUS_MONTHLY_PRICE_ID",
     annualPriceIdEnv: "STRIPE_PRO_PLUS_ANNUAL_PRICE_ID",
   },

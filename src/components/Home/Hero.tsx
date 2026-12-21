@@ -51,7 +51,7 @@ export default function Hero() {
         }}
       />
 
-      {/* Primary Sweeping Diagonal Sunlit Beam */}
+      
       <motion.div
         aria-hidden="true"
         initial={{ opacity: 0.65, x: -90 }}
@@ -72,7 +72,7 @@ export default function Hero() {
         }}
       />
 
-      {/* Fast Crisp Light-Sweep Shimmer Beam */}
+      
       <motion.div
         aria-hidden="true"
         initial={{ x: "-40%", opacity: 0 }}
@@ -94,7 +94,7 @@ export default function Hero() {
         }}
       />
 
-      {/* Animated SVG Motion Arcs + Glowing Comet Pulses */}
+      
       <svg
         aria-hidden="true"
         viewBox="0 0 1440 560"
@@ -127,7 +127,7 @@ export default function Hero() {
           strokeWidth="1.25"
         />
 
-        {/* Animated glowing pulse 1 */}
+        
         <motion.path
           d="M -60 110 Q 420 20, 760 190 T 1500 130"
           stroke="url(#hero-arc-coral)"
@@ -138,7 +138,7 @@ export default function Hero() {
           transition={{ duration: 4.6, repeat: Infinity, ease: "linear" }}
         />
 
-        {/* Animated glowing pulse 2 */}
+        
         <motion.path
           d="M -60 440 Q 460 520, 820 380 T 1500 430"
           stroke="url(#hero-arc-amber)"
@@ -150,7 +150,7 @@ export default function Hero() {
         />
       </svg>
 
-      {/* Subtle Textured Film Grain */}
+      
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.04] mix-blend-multiply"
@@ -160,7 +160,7 @@ export default function Hero() {
         }}
       />
 
-      {/* Clearly Visible Floating Motes */}
+      
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         {PARTICLES.map((p) => (
           <motion.span
@@ -191,9 +191,9 @@ export default function Hero() {
         ))}
       </div>
 
-      {/* Centered Editorial Content — Framed Immediately Below Navbar */}
+      
       <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 text-center -mt-4">
-        {/* Monospace Kicker */}
+    
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -208,7 +208,7 @@ export default function Hero() {
           <span className="text-[#635E6B]/85">TEAMS</span>
         </motion.p>
 
-        {/* Crisp 2-Line Display Headline */}
+      
         <motion.h1
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -232,7 +232,7 @@ export default function Hero() {
           </span>
         </motion.h1>
 
-        {/* Italic Editorial Subtitle */}
+        
         <motion.p
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -242,7 +242,7 @@ export default function Hero() {
           One studio to draft, schedule, and publish across every social channel.
         </motion.p>
 
-        {/* Centered CTA Buttons */}
+       
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -264,7 +264,7 @@ export default function Hero() {
           </Link>
         </motion.div>
 
-        {/* Monospace Meta Footer */}
+       
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

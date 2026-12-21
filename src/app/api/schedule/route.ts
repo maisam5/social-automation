@@ -151,7 +151,7 @@ export async function POST(req: Request) {
       }
     }
 
-    // 1. Verify the user owns the generation
+    
     const generation = await prisma.generation.findFirst({
       where: { id: generationId, userId: user.id },
     });
@@ -163,7 +163,7 @@ export async function POST(req: Request) {
       );
     }
 
-    // 2. Verify connected social accounts for every chosen platform
+    
     const prismaPlatforms = platforms
       .map((p) => toPrismaPlatform(p))
       .filter((p): p is NonNullable<typeof p> => p !== null);
@@ -219,7 +219,7 @@ export async function POST(req: Request) {
       );
     }
 
-    // 3. Call Zernio to schedule or publish immediately
+
     const zernio = getZernioClient();
     const mediaItems =
       generation.mediaUrl && /^https?:\/\//i.test(generation.mediaUrl)

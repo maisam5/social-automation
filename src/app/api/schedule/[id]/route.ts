@@ -51,7 +51,7 @@ export async function DELETE(
           path: { postId: existing.zernioPostId },
         });
       } catch (error) {
-        // If Zernio already deleted/published the post (404), continue cleaning up locally
+      
         if (!(error instanceof ZernioApiError && error.statusCode === 404)) {
           const mapped = mapZernioError(error);
           return NextResponse.json(

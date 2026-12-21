@@ -79,7 +79,7 @@ export async function POST(
       }
     }
 
-    // If real OAuth credentials are configured, initiate OAuth 2.0 redirect
+  
     const state = Buffer.from(
       JSON.stringify({ userId: user.id, platform, ts: Date.now() })
     ).toString("base64url");
@@ -89,7 +89,7 @@ export async function POST(
       return NextResponse.json({ mode: "oauth", authUrl: oauthUrl });
     }
 
-    // Clean Sandbox/Demo Connect fallback when provider OAuth keys aren't set
+  
     const sandbox = SANDBOX_PROFILES[platform];
     const expiresAt = new Date();
     expiresAt.setDate(expiresAt.getDate() + 60);

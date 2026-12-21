@@ -11,7 +11,7 @@ export class AiServiceError extends Error {
   }
 }
 
-// Override with GEMINI_IMAGE_MODEL in .env if needed.
+
 const IMAGE_MODELS = [
   process.env.GEMINI_IMAGE_MODEL,
   "gemini-3.1-flash-lite-image",
@@ -92,7 +92,7 @@ async function uploadImageToStorage(
     return result.secure_url;
   }
 
-  // Fallback to inline data URI in local dev when Cloudinary keys aren't set
+
   return `data:${mimeType};base64,${buffer.toString("base64")}`;
 }
 
@@ -162,10 +162,7 @@ function mapGeminiError(error: unknown): AiServiceError {
   );
 }
 
-/**
- * Generates a tone-aware social media post using Google Gemini,
- * and optionally generates an accompanying image and uploads it to Cloudinary.
- */
+
 export async function generateSocialDraft(params: {
   prompt: string;
   tone: string;
@@ -217,8 +214,7 @@ export async function generateSocialDraft(params: {
   let mediaUrl: string | null = null;
   let imageError: string | null = null;
   if (params.generateImage) {
-    // Imagen 3 (imagen-3.0-generate-002) is retired, so images were silently
-    // skipped. Use Gemini's native image models instead, trying a fallback.
+
     const imagePrompt = [
       "Create one clean, editorial, high-craft image to accompany this social media post.",
       `Topic: ${params.prompt}`,

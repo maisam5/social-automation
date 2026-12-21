@@ -32,7 +32,7 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-[#FFF8F3] flex items-center justify-center p-5 sm:p-8">
       <div className="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 bg-[#FFFFFF] rounded-3xl border border-[#EFE4DC] shadow-[0_18px_50px_rgba(45,42,50,0.06)] overflow-hidden">
-        {/* Left Warm Editorial Panel */}
+
         <div className="hidden lg:flex lg:col-span-5 bg-[#FFF8F3] border-r border-[#F3EAE3] p-10 flex-col justify-between">
           <div className="space-y-6">
             <BrandLogo href="/" size="md" />
@@ -83,7 +83,7 @@ export default function LoginPage() {
           </div>
         </div>
 
-        {/* Right Clerk Auth Panel */}
+       
         <div className="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-center">
           <div className="lg:hidden mb-6">
             <BrandLogo href="/" size="md" />

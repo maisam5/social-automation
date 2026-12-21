@@ -168,7 +168,7 @@ export async function POST(req: Request) {
     );
 
     if (!zernioPostId || !nextStatus) {
-      // Acknowledge non-post or informational events cleanly with 200
+  
       return NextResponse.json({ received: true, ignored: true });
     }
 

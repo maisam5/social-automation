@@ -55,9 +55,9 @@ export default function Testimonials() {
           </div>
         </div>
 
-        {/* Asymmetric 12-col editorial testimonial layout */}
+        
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Large editorial feature quote (7 cols) */}
+       
           <div className="lg:col-span-7 bg-[#FFFFFF] rounded-2xl border border-[#EFE4DC] shadow-[0_8px_30px_rgb(45,42,50,0.04)] p-8 sm:p-10 flex flex-col justify-between gap-8">
             <div className="space-y-5">
               <div className="inline-flex items-center justify-center size-11 rounded-xl bg-[#FFF8F3] border border-[#EFE4DC] text-[#FF5A5F]">
@@ -89,7 +89,7 @@ export default function Testimonials() {
             </div>
           </div>
 
-          {/* Stacked secondary quotes (5 cols) */}
+       
           <div className="lg:col-span-5 flex flex-col gap-6">
             {secondaryTestimonials.map((t) => (
               <div

@@ -19,8 +19,7 @@ export async function GET(req: Request) {
     const sessionId = searchParams.get("session_id");
     const forceSync = searchParams.get("sync") === "true";
 
-    // Sync active subscription from Stripe if returning from checkout, forced,
-    // or if the user has a Stripe customer ID while still on STARTER locally.
+  
     const hasStripeKey = Boolean(
       process.env.STRIPE_SECRET_KEY || process.env.STRIPE_KEY_SECRET
     );
@@ -45,7 +44,7 @@ export async function GET(req: Request) {
               ? session.customer
               : session.customer?.id ?? null;
 
-          // Ensure session belongs to this user
+          
           const matchesUser =
             session.metadata?.userId === user.id ||
             (user.stripeCustomerId && sessionCustomerId === user.stripeCustomerId);

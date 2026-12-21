@@ -9,7 +9,7 @@ function getEncryptionKey(): Buffer {
     process.env.CLERK_SECRET_KEY ??
     "scheduler-studio-dev-fallback-key-32b";
 
-  // Derive a consistent 32-byte key via SHA-256
+  
   return crypto.createHash("sha256").update(raw).digest();
 }
 

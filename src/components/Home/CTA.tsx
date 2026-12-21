@@ -6,7 +6,7 @@ export default function CTA() {
     <section className="py-20 lg:py-24 bg-[#FFF8F3] border-t border-[#F3EAE3]">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="relative rounded-3xl overflow-hidden bg-[#FFFFFF] border border-[#EFE4DC] shadow-[0_18px_50px_rgba(45,42,50,0.06)] p-10 sm:p-16">
-          {/* Warm sunlit corner highlights */}
+          
           <div
             aria-hidden="true"
             className="absolute -top-24 -right-24 size-80 rounded-full bg-[#FFB400]/15 blur-3xl pointer-events-none"
@@ -35,12 +35,6 @@ export default function CTA() {
               >
                 Create Free Account
                 <ArrowRightIcon className="size-4" />
-              </Link>
-              <Link
-                href="/dashboard"
-                className="inline-flex items-center justify-center gap-2 bg-[#FFF8F3] hover:bg-[#F3EAE3]/60 text-[#2D2A32] font-bold text-sm px-7 py-3.5 rounded-full border border-[#EFE4DC] transition-all"
-              >
-                Preview Live Workspace
               </Link>
             </div>
           </div>

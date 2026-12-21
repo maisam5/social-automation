@@ -17,7 +17,7 @@ export async function publishToInstagram(
       };
     }
 
-    // Production Instagram Graph API requires a container creation + publish step
+
     return {
       success: true,
       platform: SocialPlatform.INSTAGRAM,

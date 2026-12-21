@@ -1,13 +1,10 @@
-/**
- * Converts a local date (`YYYY-MM-DD`) and time (`HH:mm` or `HH:mm:ss`)
- * in a given IANA timezone (e.g., "America/New_York", "UTC") into a UTC Date.
- */
+
 export function localDateTimeToUtc(
   dateStr: string,
   timeStr: string,
   timeZone: string
 ): Date {
-  // Validate IANA timezone
+ 
   let formatter: Intl.DateTimeFormat;
   try {
     formatter = new Intl.DateTimeFormat("en-US", {
@@ -60,7 +57,7 @@ export function localDateTimeToUtc(
     return asUtcMs - utcMs;
   };
 
-  // Two-pass offset resolution handles DST transitions accurately
+
   const firstOffset = getOffsetMs(wallUtcMs);
   const refinedUtcMs = wallUtcMs - firstOffset;
   const secondOffset = getOffsetMs(refinedUtcMs);

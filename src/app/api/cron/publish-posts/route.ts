@@ -7,7 +7,7 @@ import { dispatchToPlatform } from "@/lib/publishers";
 function isAuthorizedCron(req: Request): boolean {
   const secret = process.env.CRON_SECRET;
   if (!secret) {
-    // Allow local development testing when CRON_SECRET is unset
+  
     return process.env.NODE_ENV !== "production";
   }
 
@@ -109,7 +109,7 @@ async function runCronPublish(req: Request) {
     if (didSucceed) {
       published++;
 
-      // Update user publishing streak
+    
       const lastPub = post.user.lastPublishedAt;
       const isSameDay =
         lastPub &&

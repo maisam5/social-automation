@@ -53,10 +53,7 @@ export function toZernioPlatform(
   }
 }
 
-/**
- * Ensures the user has a Zernio profile stored in `zernio_profiles`.
- * Creates one in Zernio on first use and persists its `zernioProfileId`.
- */
+
 export async function ensureZernioProfile(user: {
   id: string;
   name: string | null;
@@ -101,7 +98,7 @@ export async function ensureZernioProfile(user: {
 
     return zernioProfileId;
   } catch (error) {
-    // Handle race or already-existing profile with same externalId (HTTP 409)
+  
     if (error instanceof ZernioApiError && error.statusCode === 409) {
       const listed = await zernio.profiles.listProfiles();
       const profiles = (listed.data?.profiles ?? []) as Array<{
@@ -127,9 +124,7 @@ export async function ensureZernioProfile(user: {
   }
 }
 
-/**
- * Verifies the `X-Zernio-Signature` HMAC-SHA256 hex signature against the raw request body.
- */
+
 export function verifyZernioWebhookSignature(
   rawBody: string,
   signatureHeader: string | null,
@@ -159,9 +154,7 @@ export function verifyZernioWebhookSignature(
   return crypto.timingSafeEqual(sigBuf, expectedBuf);
 }
 
-/**
- * Maps Zernio SDK and network errors to clean HTTP status codes and user-facing messages.
- */
+
 export function mapZernioError(error: unknown): {
   status: number;
   message: string;

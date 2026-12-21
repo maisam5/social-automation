@@ -2,9 +2,9 @@ import type { Plan } from "@prisma/client";
 
 export interface PlanEntitlements {
   label: string;
-  maxConnectedAccounts: number | null; // null = unlimited
+  maxConnectedAccounts: number | null; 
   maxScheduledPostsPerMonth: number | null;
-  aiCreditsPerMonth: number | null; // null = unlimited
+  aiCreditsPerMonth: number | null; 
   teamSeats: number;
 }
 

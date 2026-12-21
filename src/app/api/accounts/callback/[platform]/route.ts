@@ -33,7 +33,7 @@ export async function GET(
       );
     }
 
-    // Store encrypted authorization code/token exchange payload
+    
     const profile = SANDBOX_PROFILES[platform];
     const expiresAt = new Date();
     expiresAt.setDate(expiresAt.getDate() + 60);

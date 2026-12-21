@@ -1,7 +1,4 @@
-/**
- * Simple in-memory per-user sliding-window rate limiter.
- * Suitable for single-instance / dev / moderate traffic; swap for Upstash Ratelimit in multi-region production.
- */
+
 
 interface Bucket {
   timestamps: number[];

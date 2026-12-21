@@ -143,7 +143,7 @@ export default function AIComposerPage() {
       void fetchConnectedAccounts();
     }, 0);
 
-    // Surface OAuth callback status if redirected back from Zernio
+    
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       const connected = params.get("socialConnected");
@@ -313,7 +313,7 @@ export default function AIComposerPage() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-12 pb-16">
-      {/* Editorial Prompt Studio */}
+      
       <div className="bg-[#FFFFFF] rounded-3xl border border-[#EFE4DC] shadow-[0_12px_36px_rgb(45,42,50,0.05)] p-7 sm:p-10 space-y-6">
         <div className="space-y-2 text-center max-w-2xl mx-auto">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF8F3] border border-[#EFE4DC] text-[11px] font-bold uppercase tracking-wider text-[#FF5A5F]">
@@ -490,7 +490,7 @@ export default function AIComposerPage() {
         )}
       </div>
 
-      {/* Schedule Modal */}
+      {/* Scheduling Modal */}
       {activeScheduler && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2D2A32]/40 backdrop-blur-xs"

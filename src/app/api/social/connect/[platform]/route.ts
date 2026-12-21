@@ -46,7 +46,7 @@ export async function GET(
       );
     }
 
-    // Enforce plan connected-account limits (Starter: 2, Plus: 4, Pro Plus: 10)
+   
     const alreadyConnected = await prisma.socialAccount.findUnique({
       where: {
         userId_platform: { userId: user.id, platform: prismaPlatform },
@@ -72,7 +72,7 @@ export async function GET(
 
     const { searchParams } = new URL(req.url);
     const returnToRaw = searchParams.get("returnTo") ?? "/ai-composer";
-    // Only allow safe relative paths to prevent open redirects
+  
     const returnTo =
       returnToRaw.startsWith("/") && !returnToRaw.startsWith("//")
         ? returnToRaw
