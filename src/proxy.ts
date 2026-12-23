@@ -1,6 +1,24 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
 
-export default clerkMiddleware();
+const PROTECTED_PATHS = ["/dashboard", "/accounts", "/schedule", "/ai-composer"];
+
+function isProtectedPath(pathname: string) {
+  return PROTECTED_PATHS.some(
+    (path) => pathname === path || pathname.startsWith(`${path}/`)
+  );
+}
+
+export default clerkMiddleware(
+  async (auth, req) => {
+    if (!isProtectedPath(req.nextUrl.pathname)) return;
+
+    const { userId, redirectToSignIn } = await auth();
+    if (!userId) {
+      return redirectToSignIn({ returnBackUrl: req.url });
+    }
+  },
+  { signInUrl: "/login" }
+);
 
 export const config = {
   matcher: [

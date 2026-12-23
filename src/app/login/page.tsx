@@ -2,7 +2,7 @@
 
 import { Suspense, useState } from "react";
 import { SignIn, SignUp } from "@clerk/nextjs";
-import { CheckIcon, FlameIcon, SparklesIcon } from "lucide-react";
+import { CheckIcon } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 
 const clerkAppearance = {
@@ -37,8 +37,7 @@ export default function LoginPage() {
           <div className="space-y-6">
             <BrandLogo href="/" size="md" />
             <div className="space-y-3 pt-4">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#EFE4DC] text-[11px] font-bold uppercase tracking-wider text-[#FF5A5F]">
-                <SparklesIcon className="size-3 text-[#FFB400]" />
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#EFE4DC] text-[11px] font-bold uppercase tracking-wider text-[#FF5A5F]">
                 Creator Studio
               </span>
               <h2 className="font-heading font-bold text-2xl leading-snug text-[#2D2A32]">
@@ -54,8 +53,7 @@ export default function LoginPage() {
           <div className="space-y-4">
             <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#EFE4DC] space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-[#2D2A32] inline-flex items-center gap-1.5">
-                  <FlameIcon className="size-3.5 text-[#FFB400]" />
+                <span className="font-bold text-[#2D2A32]">
                   Weekly Consistency
                 </span>
                 <span className="font-bold text-[#FF5A5F]">+42% reach</span>
